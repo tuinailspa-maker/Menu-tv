@@ -14,17 +14,16 @@
       font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #09090b;
       color: #f8fafc;
-      letter-spacing: 0.02em;
-      line-height: 1.6;
+      letter-spacing: 0.015em;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
     }
     .font-serif {
       font-family: 'Lora', Georgia, serif;
-      letter-spacing: 0.025em;
+      letter-spacing: 0.02em;
     }
 
-    /* Lớp nền Noel chuyển màu mượt mà không phụ thuộc ảnh mạng ngoài */
     #noel-bg-layer {
       position: fixed;
       inset: 0;
@@ -33,7 +32,6 @@
       pointer-events: none;
     }
 
-    /* Hiệu ứng biểu tượng Giáng sinh rơi */
     .xmas-item {
       position: fixed;
       top: -50px;
@@ -56,18 +54,18 @@
     }
 
     @keyframes popZoom {
-      0% { transform: scale(0.94); opacity: 0; }
+      0% { transform: scale(0.95); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
     .popup-card-anim {
-      animation: popZoom 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: popZoom 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .tab-content {
-      animation: fadeTab 0.45s ease;
+      animation: fadeTab 0.4s ease;
     }
     @keyframes fadeTab {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
@@ -77,306 +75,295 @@
   <!-- LỚP NỀN NOEL CHUYỂN MÀU -->
   <div id="noel-bg-layer"></div>
 
-  <!-- POP-UP TỰ ĐỘNG TRÊN MÀN HÌNH TV (THÔNG BÁO ĐÓNG CỬA LỄ + UPGRADE) -->
-  <div id="tv-popup-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-6">
-    <div id="tv-popup-box" class="popup-card-anim relative w-full max-w-5xl bg-gradient-to-br from-red-950/95 via-slate-950/95 to-emerald-950/95 border-2 border-amber-400/70 rounded-3xl p-8 md:p-10 text-center shadow-2xl flex flex-col items-center">
-      <!-- Nhãn phân loại góc trên -->
-      <div id="popup-badge" class="inline-block bg-amber-400 text-slate-950 font-semibold text-xs md:text-sm uppercase tracking-[0.16em] px-6 py-1.5 rounded-full mb-4 shadow-lg">
+  <!-- POP-UP TỰ ĐỘNG TRÊN MÀN HÌNH TV -->
+  <div id="tv-popup-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+    <div id="tv-popup-box" class="popup-card-anim relative w-full max-w-4xl max-h-[88vh] bg-gradient-to-br from-red-950/95 via-slate-950/95 to-emerald-950/95 border border-amber-400/70 rounded-2xl p-5 md:p-6 text-center shadow-2xl flex flex-col items-center justify-between overflow-hidden">
+      <div id="popup-badge" class="inline-block bg-amber-400 text-slate-950 font-semibold text-[11px] uppercase tracking-[0.14em] px-4 py-1 rounded-full mb-2 shadow">
         ✨ HORAIRE DES FÊTES ✨
       </div>
 
-      <!-- Tiêu đề lớn -->
-      <h2 id="popup-title" class="text-3xl md:text-4xl font-serif font-semibold text-amber-200 mb-3 leading-snug">
+      <h2 id="popup-title" class="text-2xl md:text-3xl font-serif font-semibold text-amber-200 mb-2 leading-tight">
         Avis de fermeture pour les Fêtes
       </h2>
 
-      <!-- Nội dung chi tiết -->
-      <div id="popup-desc" class="w-full text-slate-100 mb-6"></div>
+      <div id="popup-desc" class="w-full text-slate-100 mb-3"></div>
 
-      <!-- Khung ghi chú / Điều kiện / Địa chỉ -->
-      <div id="popup-footer" class="inline-block bg-slate-950/85 border border-amber-400/50 rounded-2xl px-7 py-2.5 text-sm md:text-base text-amber-200 font-medium tracking-wide">
-        📱 Réservation en ligne 24/7 : book.tuinailspa.ca • 📍 1570 Saint-Timothée • 📞 438.777.7043
+      <div id="popup-footer" class="inline-block bg-slate-950/85 border border-amber-400/50 rounded-xl px-4 py-1.5 text-xs md:text-sm text-amber-200 font-medium tracking-wide">
+        📱 Réservation en ligne 24/7 : book.tuinailspa.ca • 📍 1570 Rue Saint-Timothée, Montréal, QC H2L 3N9 • 📞 (438) 777-7043
       </div>
     </div>
   </div>
 
   <!-- KHU VỰC MENU CHÍNH BÊN TRÁI (73%) -->
-  <div class="w-[73%] h-full flex flex-col justify-between p-5 md:p-6 relative z-10">
+  <div class="w-[73%] h-full flex flex-col justify-between p-4 md:p-5 relative z-10">
 
     <!-- HEADER -->
-    <header class="flex items-center justify-between bg-slate-950/65 backdrop-blur-md px-5 py-2.5 rounded-xl border border-amber-400/35 shadow-xl shrink-0">
-      <!-- Logo & Branding -->
-      <div class="flex items-center space-x-3.5">
-        <div class="w-14 h-14 flex items-center justify-center shrink-0">
+    <header class="flex items-center justify-between gap-3 bg-slate-950/65 backdrop-blur-md px-4 py-2 rounded-xl border border-amber-400/35 shadow-xl shrink-0">
+      <div class="flex items-center space-x-3 min-w-0">
+        <div class="w-11 h-11 flex items-center justify-center shrink-0">
           <img src="whitelogo.png" alt="Tui Nail Spa Logo" class="w-full h-full object-contain">
         </div>
-        <div class="flex flex-col justify-center">
-          <h1 class="text-xl font-serif font-semibold tracking-wider text-amber-200 leading-tight">
+        <div class="flex flex-col justify-center min-w-0">
+          <h1 class="text-lg font-serif font-semibold tracking-wider text-amber-200 leading-tight truncate">
             TUI NAIL SPA 🎄
           </h1>
-          <p class="text-[11px] uppercase tracking-[0.18em] text-amber-100/75 mt-0.5">
-            La Beauté Des Ongles
+          <p class="text-[10px] text-amber-100/80 leading-snug truncate">
+            Mon–Wed, Sat–Sun: 8:00 AM–7:00 PM · Thu–Fri: 8:00 AM–8:00 PM
           </p>
         </div>
       </div>
 
-      <!-- Contact & Location Widget -->
-      <div class="hidden xl:flex items-center space-x-5 bg-slate-950/60 px-4 py-2 rounded-xl border border-amber-400/30">
-        <div class="flex items-center space-x-2 text-slate-200 text-xs tracking-wide">
-          <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0"></i>
-          <span>1570 Saint-Timothée, H2L 3N9</span>
+      <div class="hidden xl:flex items-center space-x-3 bg-slate-950/60 px-3 py-1.5 rounded-xl border border-amber-400/30 shrink-0">
+        <div class="flex items-center space-x-1.5 text-slate-200 text-[11px]">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+          <span>1570 Rue Saint-Timothée, H2L 3N9</span>
         </div>
         <span class="text-slate-600">|</span>
-        <a href="tel:4387777043" class="flex items-center space-x-2 text-amber-300 font-semibold text-xs tracking-wider hover:text-amber-200 transition">
-          <i data-lucide="phone" class="w-4 h-4 text-amber-400 shrink-0"></i>
-          <span>438.777.7043</span>
+        <a href="tel:4387777043" class="flex items-center space-x-1.5 text-amber-300 font-semibold text-[11px] hover:text-amber-200 transition">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+          <span>(438) 777-7043</span>
         </a>
       </div>
 
-      <!-- Category Switcher Tabs -->
-      <div class="flex items-center space-x-1.5 bg-slate-950/55 p-1 rounded-full border border-amber-400/25" id="tabs-container">
-        <button onclick="switchTab(0)" class="tab-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 bg-amber-500 text-slate-950 shadow" data-tab="0">
+      <div class="flex items-center space-x-1 bg-slate-950/55 p-1 rounded-full border border-amber-400/25 shrink-0" id="tabs-container">
+        <button onclick="switchTab(0)" class="tab-btn px-3 py-1 rounded-full text-[11px] font-semibold transition-all duration-300 bg-amber-500 text-slate-950 shadow" data-tab="0">
           1. Mains &amp; Pieds
         </button>
-        <button onclick="switchTab(1)" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-slate-200 hover:text-white hover:bg-slate-800/70" data-tab="1">
+        <button onclick="switchTab(1)" class="tab-btn px-3 py-1 rounded-full text-[11px] font-medium transition-all duration-300 text-slate-200 hover:text-white hover:bg-slate-800/70" data-tab="1">
           2. Pose d'ongles
         </button>
-        <button onclick="switchTab(2)" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-slate-200 hover:text-white hover:bg-slate-800/70" data-tab="2">
+        <button onclick="switchTab(2)" class="tab-btn px-3 py-1 rounded-full text-[11px] font-medium transition-all duration-300 text-slate-200 hover:text-white hover:bg-slate-800/70" data-tab="2">
           3. Options &amp; Épilation
         </button>
       </div>
     </header>
 
     <!-- NỘI DUNG BẢNG GIÁ CHÍNH -->
-    <main class="flex-1 flex flex-col justify-center my-3 overflow-hidden">
+    <main class="flex-1 flex flex-col justify-center my-2 overflow-hidden">
 
-      <!-- ========================================= -->
-      <!-- TAB 1: SOIN DES PIEDS & MAINS             -->
-      <!-- ========================================= -->
-      <div id="tab-content-0" class="tab-content space-y-5">
-        <div class="border-b border-amber-400/35 pb-3 flex justify-between items-end">
+      <!-- TAB 1: MAINS & PIEDS -->
+      <div id="tab-content-0" class="tab-content space-y-3">
+        <div class="border-b border-amber-400/35 pb-2 flex justify-between items-end gap-2">
           <div>
-            <span class="text-xs font-medium text-amber-300 uppercase tracking-[0.16em]">✨ Joyeux Noël • Section 01</span>
-            <h2 class="text-2xl md:text-3xl font-serif font-semibold text-amber-100 mt-1 drop-shadow">Soin des Mains &amp; Pieds (Ongles Naturels)</h2>
+            <span class="text-[11px] font-medium text-amber-300 uppercase tracking-[0.14em]">✨ Joyeux Noël • Section 01</span>
+            <h2 class="text-xl md:text-2xl font-serif font-semibold text-amber-100 mt-0.5 leading-tight">Soin des Mains &amp; Pieds (Ongles Naturels)</h2>
           </div>
-          <span class="text-xs text-amber-100/75 italic">Prix hors taxes</span>
+          <span class="text-[11px] text-amber-100/80 italic shrink-0">8:00–10:00 AM En ligne • Après 10:00 AM Sans RDV • Hors taxes</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-5">
-          <!-- Mains — Ongles naturels -->
-          <div class="bg-slate-950/60 backdrop-blur-md p-6 rounded-2xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
-            <h3 class="text-lg font-serif font-semibold text-amber-300 mb-4 flex items-center">
-              <i data-lucide="hand" class="w-5 h-5 mr-2.5 text-amber-400"></i> Mains — Ongles Naturels
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="bg-slate-950/60 backdrop-blur-md p-4 rounded-xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
+            <h3 class="text-base font-serif font-semibold text-amber-300 mb-2.5 flex items-center">
+              <i data-lucide="hand" class="w-4 h-4 mr-2 text-amber-400 shrink-0"></i> Mains — Ongles Naturels
             </h3>
-            <table class="w-full text-left text-sm">
+            <table class="w-full text-left text-xs">
               <thead>
-                <tr class="border-b border-slate-700/80 text-xs text-slate-300/90">
-                  <th class="pb-3 font-medium w-[34%]">Service</th>
-                  <th class="pb-3 text-center font-medium w-[22%]">Sans vernis</th>
-                  <th class="pb-3 text-center font-medium w-[22%]">Régulier</th>
-                  <th class="pb-3 text-right font-medium w-[22%] text-amber-200">Shellac</th>
+                <tr class="border-b border-slate-700/80 text-[11px] text-slate-300/90">
+                  <th class="pb-2 font-medium w-[34%]">Service</th>
+                  <th class="pb-2 text-center font-medium w-[22%]">Sans vernis</th>
+                  <th class="pb-2 text-center font-medium w-[22%]">Régulier</th>
+                  <th class="pb-2 text-right font-medium w-[22%] text-amber-200">Shellac</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-700/50">
                 <tr>
-                  <td class="py-4 font-medium text-slate-100 text-base">Manucure</td>
-                  <td class="py-4 text-center text-amber-200 font-semibold text-base">$20 <span class="block text-xs text-slate-400 font-normal mt-0.5">15 min</span></td>
-                  <td class="py-4 text-center text-amber-200 font-semibold text-base">$25 <span class="block text-xs text-slate-400 font-normal mt-0.5">20 min</span></td>
-                  <td class="py-4 text-right font-semibold text-amber-300 text-base">$35 <span class="block text-xs text-slate-400 font-normal mt-0.5">20 min</span></td>
+                  <td class="py-2.5 font-medium text-slate-100 text-sm">Manucure</td>
+                  <td class="py-2.5 text-center text-amber-200 font-semibold text-sm">$20 <span class="block text-[11px] text-slate-400 font-normal">15 min</span></td>
+                  <td class="py-2.5 text-center text-amber-200 font-semibold text-sm">$25 <span class="block text-[11px] text-slate-400 font-normal">20 min</span></td>
+                  <td class="py-2.5 text-right font-semibold text-amber-300 text-sm">$35 <span class="block text-[11px] text-slate-400 font-normal">20 min</span></td>
                 </tr>
                 <tr>
-                  <td class="py-4 font-medium text-slate-100 text-base">Retouche <span class="block text-xs text-slate-400 font-normal mt-0.5">Touch-up</span></td>
-                  <td class="py-4 text-center text-slate-500">—</td>
-                  <td class="py-4 text-center text-amber-200 font-semibold text-base">$18 <span class="block text-xs text-slate-400 font-normal mt-0.5">15 min</span></td>
-                  <td class="py-4 text-right font-semibold text-amber-300 text-base">$30 <span class="block text-xs text-slate-400 font-normal mt-0.5">20 min</span></td>
+                  <td class="py-2.5 font-medium text-slate-100 text-sm">Retouche <span class="block text-[11px] text-slate-400 font-normal">Touch-up</span></td>
+                  <td class="py-2.5 text-center text-slate-500">—</td>
+                  <td class="py-2.5 text-center text-amber-200 font-semibold text-sm">$18 <span class="block text-[11px] text-slate-400 font-normal">15 min</span></td>
+                  <td class="py-2.5 text-right font-semibold text-amber-300 text-sm">$30 <span class="block text-[11px] text-slate-400 font-normal">20 min</span></td>
                 </tr>
               </tbody>
             </table>
-          </div>
-
-          <!-- Pieds — Pédicure -->
-          <div class="bg-slate-950/60 backdrop-blur-md p-6 rounded-2xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
-            <h3 class="text-lg font-serif font-semibold text-amber-300 mb-4 flex items-center">
-              <i data-lucide="footprints" class="w-5 h-5 mr-2.5 text-amber-400"></i> Pieds — Pédicure
-            </h3>
-            <table class="w-full text-left text-sm">
-              <thead>
-                <tr class="border-b border-slate-700/80 text-xs text-slate-300/90">
-                  <th class="pb-3 font-medium w-[34%]">Service</th>
-                  <th class="pb-3 text-center font-medium w-[22%]">Sans vernis</th>
-                  <th class="pb-3 text-center font-medium w-[22%]">Régulier</th>
-                  <th class="pb-3 text-right font-medium w-[22%] text-amber-200">Shellac</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-700/50">
-                <tr>
-                  <td class="py-4 font-medium text-slate-100 text-base">Pédicure</td>
-                  <td class="py-4 text-center text-amber-200 font-semibold text-base">$35 <span class="block text-xs text-slate-400 font-normal mt-0.5">30 min</span></td>
-                  <td class="py-4 text-center text-amber-200 font-semibold text-base">$40 <span class="block text-xs text-slate-400 font-normal mt-0.5">35 min</span></td>
-                  <td class="py-4 text-right font-semibold text-amber-300 text-base">$50 <span class="block text-xs text-slate-400 font-normal mt-0.5">35 min</span></td>
-                </tr>
-                <tr>
-                  <td class="py-4 font-medium text-slate-100 text-base">Retouche <span class="block text-xs text-slate-400 font-normal mt-0.5">Touch-up</span></td>
-                  <td class="py-4 text-center text-slate-500">—</td>
-                  <td class="py-4 text-center text-amber-200 font-semibold text-base">$22 <span class="block text-xs text-slate-400 font-normal mt-0.5">15 min</span></td>
-                  <td class="py-4 text-right font-semibold text-amber-300 text-base">$32 <span class="block text-xs text-slate-400 font-normal mt-0.5">20 min</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- ========================================= -->
-      <!-- TAB 2: POSE D'ONGLES & GAINAGE (OVERLAY)  -->
-      <!-- ========================================= -->
-      <div id="tab-content-1" class="tab-content hidden space-y-5">
-        <div class="border-b border-amber-400/35 pb-3 flex justify-between items-end">
-          <div>
-            <span class="text-xs font-medium text-amber-300 uppercase tracking-[0.16em]">✨ Joyeux Noël • Section 02</span>
-            <h2 class="text-2xl md:text-3xl font-serif font-semibold text-amber-100 mt-1 drop-shadow">Pose d'ongles, Remplissage &amp; Gainage (Overlay)</h2>
-          </div>
-          <span class="text-xs text-amber-100/75 italic">Acrylique • Builder Gel • Gel-X</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-5">
-          <!-- Pose complète & Remplissage -->
-          <div class="bg-slate-950/60 backdrop-blur-md p-6 rounded-2xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
-            <h3 class="text-lg font-serif font-semibold text-amber-300 mb-4 flex items-center">
-              <i data-lucide="gem" class="w-5 h-5 mr-2.5 text-amber-400"></i> Pose complète &amp; Remplissage
-            </h3>
-            <table class="w-full text-left text-sm">
-              <thead>
-                <tr class="border-b border-slate-700/80 text-xs text-slate-300/90">
-                  <th class="pb-3 font-medium">Service</th>
-                  <th class="pb-3 text-center font-medium">Sans vernis</th>
-                  <th class="pb-3 text-center font-medium">Régulier</th>
-                  <th class="pb-3 text-right font-medium text-amber-200">Shellac</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-700/50">
-                <tr>
-                  <td class="py-4 pr-3">
-                    <span class="font-medium text-slate-100 text-base block">Pose complète (New Set)</span>
-                    <span class="text-xs text-amber-200/80 block mt-1">60 min • Longueur M / L : +$10</span>
-                  </td>
-                  <td class="py-4 text-center font-semibold text-amber-200 text-base">$40</td>
-                  <td class="py-4 text-center font-semibold text-amber-200 text-base">$50</td>
-                  <td class="py-4 text-right font-semibold text-amber-300 text-base">$55</td>
-                </tr>
-                <tr>
-                  <td class="py-4 pr-3">
-                    <span class="font-medium text-slate-100 text-base block">Remplissage (Refill)</span>
-                    <span class="text-xs text-amber-200/80 block mt-1">50 min • Plus de 3 sem. : +$3</span>
-                  </td>
-                  <td class="py-4 text-center font-semibold text-amber-200 text-base">$32</td>
-                  <td class="py-4 text-center font-semibold text-amber-200 text-base">$42</td>
-                  <td class="py-4 text-right font-semibold text-amber-300 text-base">$47</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Gainage (Overlay) -->
-          <div class="bg-gradient-to-br from-red-900/65 to-slate-950/75 backdrop-blur-md p-6 rounded-2xl border border-amber-400/45 shadow-lg relative overflow-hidden flex flex-col justify-center">
-            <div class="absolute top-0 right-0 bg-amber-400 text-slate-950 font-semibold text-[10px] tracking-wider px-3 py-1 rounded-bl-lg">NOUVEAU • OVERLAY</div>
-            <h3 class="text-lg font-serif font-semibold text-amber-300 mb-1.5 flex items-center">
-              <i data-lucide="sparkles" class="w-5 h-5 mr-2.5 text-amber-400"></i> Gainage (Overlay)
-            </h3>
-            <p class="text-xs text-slate-200/90 mb-4 leading-relaxed">
-              Couche protectrice sur ongles naturels — Gel ou acrylique, tarif fixe — Sans rallongement <span class="text-amber-300 font-medium">(45 min)</span>.
+            <p class="text-[11px] text-amber-200/85 mt-2.5 pt-2 border-t border-slate-700/50">
+              Exfoliating &amp; Dry-Skin Care: <strong class="text-amber-300">$20 (15 min)</strong> • Extra Calcium Gel: <strong class="text-amber-300">+$5 (+15 min)</strong>
             </p>
-            <div class="space-y-2.5 text-sm">
-              <div class="flex justify-between items-center py-2 border-b border-slate-700/60">
-                <span class="text-slate-100">Sans vernis</span>
-                <span class="font-semibold text-amber-200 text-base">$37</span>
+          </div>
+
+          <div class="bg-slate-950/60 backdrop-blur-md p-4 rounded-xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
+            <h3 class="text-base font-serif font-semibold text-amber-300 mb-2.5 flex items-center">
+              <i data-lucide="footprints" class="w-4 h-4 mr-2 text-amber-400 shrink-0"></i> Pieds — Pédicure
+            </h3>
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-700/80 text-[11px] text-slate-300/90">
+                  <th class="pb-2 font-medium w-[34%]">Service</th>
+                  <th class="pb-2 text-center font-medium w-[22%]">Sans vernis</th>
+                  <th class="pb-2 text-center font-medium w-[22%]">Régulier</th>
+                  <th class="pb-2 text-right font-medium w-[22%] text-amber-200">Shellac</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-700/50">
+                <tr>
+                  <td class="py-2.5 font-medium text-slate-100 text-sm">Pédicure</td>
+                  <td class="py-2.5 text-center text-amber-200 font-semibold text-sm">$35 <span class="block text-[11px] text-slate-400 font-normal">30 min</span></td>
+                  <td class="py-2.5 text-center text-amber-200 font-semibold text-sm">$40 <span class="block text-[11px] text-slate-400 font-normal">35 min</span></td>
+                  <td class="py-2.5 text-right font-semibold text-amber-300 text-sm">$50 <span class="block text-[11px] text-slate-400 font-normal">35 min</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 font-medium text-slate-100 text-sm">Retouche <span class="block text-[11px] text-slate-400 font-normal">Touch-up</span></td>
+                  <td class="py-2.5 text-center text-slate-500">—</td>
+                  <td class="py-2.5 text-center text-amber-200 font-semibold text-sm">$22 <span class="block text-[11px] text-slate-400 font-normal">15 min</span></td>
+                  <td class="py-2.5 text-right font-semibold text-amber-300 text-sm">$32 <span class="block text-[11px] text-slate-400 font-normal">20 min</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-[11px] text-amber-200/85 mt-2.5 pt-2 border-t border-slate-700/50">
+              Option Extra Callus Remover (Talons): <strong class="text-amber-300">+$20 (+15 min)</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: POSE D'ONGLES & GAINAGE (OVERLAY) -->
+      <div id="tab-content-1" class="tab-content hidden space-y-3">
+        <div class="border-b border-amber-400/35 pb-2 flex justify-between items-end gap-2">
+          <div>
+            <span class="text-[11px] font-medium text-amber-300 uppercase tracking-[0.14em]">✨ Joyeux Noël • Section 02</span>
+            <h2 class="text-xl md:text-2xl font-serif font-semibold text-amber-100 mt-0.5 leading-tight">Pose d'ongles, Remplissage &amp; Gainage (Overlay)</h2>
+          </div>
+          <span class="text-[11px] text-amber-100/80 italic shrink-0">Acrylique • Builder Gel • Gel-X</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="bg-slate-950/60 backdrop-blur-md p-4 rounded-xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
+            <h3 class="text-base font-serif font-semibold text-amber-300 mb-2.5 flex items-center">
+              <i data-lucide="gem" class="w-4 h-4 mr-2 text-amber-400 shrink-0"></i> Pose complète &amp; Remplissage
+            </h3>
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-700/80 text-[11px] text-slate-300/90">
+                  <th class="pb-2 font-medium">Service</th>
+                  <th class="pb-2 text-center font-medium">Sans vernis</th>
+                  <th class="pb-2 text-center font-medium">Régulier</th>
+                  <th class="pb-2 text-right font-medium text-amber-200">Shellac</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-700/50">
+                <tr>
+                  <td class="py-2.5 pr-2">
+                    <span class="font-medium text-slate-100 text-sm block">Pose complète (New Set)</span>
+                    <span class="text-[11px] text-amber-200/80 block mt-0.5">60 min • Longueur M/L: +$10 (+15 min)</span>
+                  </td>
+                  <td class="py-2.5 text-center font-semibold text-amber-200 text-sm">$40</td>
+                  <td class="py-2.5 text-center font-semibold text-amber-200 text-sm">$50</td>
+                  <td class="py-2.5 text-right font-semibold text-amber-300 text-sm">$55</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-2">
+                    <span class="font-medium text-slate-100 text-sm block">Remplissage (Refill)</span>
+                    <span class="text-[11px] text-amber-200/80 block mt-0.5">50 min • Plus de 3 sem.: +$5 (+15 min)</span>
+                  </td>
+                  <td class="py-2.5 text-center font-semibold text-amber-200 text-sm">$32</td>
+                  <td class="py-2.5 text-center font-semibold text-amber-200 text-sm">$42</td>
+                  <td class="py-2.5 text-right font-semibold text-amber-300 text-sm">$47</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-gradient-to-br from-red-900/65 to-slate-950/75 backdrop-blur-md p-4 rounded-xl border border-amber-400/45 shadow-lg flex flex-col justify-center">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-base font-serif font-semibold text-amber-300 flex items-center">
+                <i data-lucide="sparkles" class="w-4 h-4 mr-2 text-amber-400 shrink-0"></i> Gainage (Overlay)
+              </h3>
+              <span class="bg-amber-400 text-slate-950 font-semibold text-[10px] tracking-wider px-2 py-0.5 rounded">NOUVEAU</span>
+            </div>
+            <p class="text-[11px] text-slate-200/90 mb-2.5 leading-snug">
+              Couche protectrice sur ongles naturels — Sans rallongement <span class="text-amber-300 font-medium">(45 min)</span>.
+            </p>
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between items-center py-1.5 border-b border-slate-700/60">
+                <span class="text-slate-100">Overlay / No polish (Sans vernis)</span>
+                <span class="font-semibold text-amber-200 text-sm">$37</span>
               </div>
-              <div class="flex justify-between items-center py-2 border-b border-slate-700/60">
-                <span class="text-slate-100">Vernis régulier</span>
-                <span class="font-semibold text-amber-200 text-base">$47</span>
+              <div class="flex justify-between items-center py-1.5 border-b border-slate-700/60">
+                <span class="text-slate-100">Overlay / Regular polish (Régulier)</span>
+                <span class="font-semibold text-amber-200 text-sm">$47</span>
               </div>
-              <div class="flex justify-between items-center py-2">
-                <span class="text-white font-medium">Shellac</span>
-                <span class="font-semibold text-amber-300 text-lg">$52</span>
+              <div class="flex justify-between items-center py-1.5">
+                <span class="text-white font-medium">Overlay / Shellac</span>
+                <span class="font-semibold text-amber-300 text-base">$52</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ========================================= -->
-      <!-- TAB 3: OPTIONS & ÉPILATION                -->
-      <!-- ========================================= -->
-      <div id="tab-content-2" class="tab-content hidden space-y-4">
-        <div class="border-b border-amber-400/35 pb-2.5 flex justify-between items-end">
+      <!-- TAB 3: OPTIONS & ÉPILATION -->
+      <div id="tab-content-2" class="tab-content hidden space-y-2.5">
+        <div class="border-b border-amber-400/35 pb-2 flex justify-between items-end gap-2">
           <div>
-            <span class="text-xs font-medium text-amber-300 uppercase tracking-[0.16em]">✨ Joyeux Noël • Section 03</span>
-            <h2 class="text-2xl md:text-3xl font-serif font-semibold text-amber-100 mt-1 drop-shadow">Extra &amp; Épilation</h2>
+            <span class="text-[11px] font-medium text-amber-300 uppercase tracking-[0.14em]">✨ Joyeux Noël • Section 03</span>
+            <h2 class="text-xl md:text-2xl font-serif font-semibold text-amber-100 mt-0.5 leading-tight">Extra &amp; Épilation</h2>
           </div>
-          <span class="text-xs text-amber-100/75 italic">Soins, Nail Art &amp; Waxing</span>
+          <span class="text-[11px] text-amber-100/80 italic shrink-0">Soins, Nail Art &amp; Waxing</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-5">
-          <!-- Soins & Options -->
-          <div class="bg-slate-950/60 backdrop-blur-md p-5 rounded-2xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
-            <h3 class="text-lg font-serif font-semibold text-amber-300 mb-3 flex items-center">
-              <i data-lucide="heart" class="w-4 h-4 mr-2 text-amber-400"></i> Soins, Retraits &amp; Nail Art
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="bg-slate-950/60 backdrop-blur-md p-3.5 rounded-xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
+            <h3 class="text-base font-serif font-semibold text-amber-300 mb-2 flex items-center">
+              <i data-lucide="heart" class="w-4 h-4 mr-2 text-amber-400 shrink-0"></i> Soins, Retraits &amp; Nail Art
             </h3>
-            <div class="text-[13px] space-y-2 leading-snug">
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5">
-                <span class="text-slate-100">Retrait Shellac / Pose d'ongles</span>
-                <span class="font-semibold text-amber-200">$15 / $20</span>
+            <div class="text-xs space-y-1.5 leading-snug">
+              <div class="flex justify-between border-b border-slate-700/60 pb-1">
+                <span class="text-slate-100 pr-2">Retrait Shellac / Pose d'ongles</span>
+                <span class="font-semibold text-amber-200 shrink-0">$15 / $20</span>
               </div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5">
-                <span class="text-slate-100">Réparation (1–2 / 5+ ongles)</span>
-                <span class="font-semibold text-amber-200">$10 / $15</span>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1">
+                <span class="text-slate-100 pr-2">Réparation (1–2 / 5+ ongles)</span>
+                <span class="font-semibold text-amber-200 shrink-0">$10 / $15</span>
               </div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5">
-                <span class="text-slate-100">Coupe d'ongles (Opt. 1 / Opt. 2)</span>
-                <span class="font-semibold text-amber-200">$15 / $20</span>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1">
+                <span class="text-slate-100 pr-2">Coupe d'ongles (Opt. 1 / Opt. 2)</span>
+                <span class="font-semibold text-amber-200 shrink-0">$15 / $20</span>
               </div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5">
-                <span class="text-slate-100">Paraffine (Mains / Pieds) • Collagène</span>
-                <span class="font-semibold text-amber-200">$12 / $15 • $10</span>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1">
+                <span class="text-slate-100 pr-2">Paraffine (Mains / Pieds) • Collagène</span>
+                <span class="font-semibold text-amber-200 shrink-0">$12 / $15 • $10</span>
               </div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5">
-                <span class="text-slate-100">Soin Callosités Talons (Extra)</span>
-                <span class="font-semibold text-amber-200">$20</span>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1">
+                <span class="text-slate-100 pr-2">Extra Callus Remover (Talons)</span>
+                <span class="font-semibold text-amber-200 shrink-0">+$20 (15 min)</span>
               </div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5">
-                <span class="text-slate-100">Nail Art simple / Chrome &amp; Cat Eye</span>
-                <span class="font-semibold text-amber-200">$10 / $15</span>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1">
+                <span class="text-slate-100 pr-2">Exfoliating &amp; Dry-Skin Care</span>
+                <span class="font-semibold text-amber-200 shrink-0">$20 (15 min)</span>
               </div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5">
-                <span class="text-slate-100">Peinture main / 3D / Sur mesure</span>
-                <span class="font-semibold text-amber-300">$25+</span>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1">
+                <span class="text-slate-100 pr-2">Nail Art simple / Chrome &amp; Cat Eye</span>
+                <span class="font-semibold text-amber-200 shrink-0">$10 / $15</span>
               </div>
-              <div class="flex justify-between pt-0.5">
-                <span class="text-slate-100">Cuticules • Gel Calcium extra fort</span>
-                <span class="font-semibold text-amber-300">$10 • +$5</span>
+              <div class="flex justify-between">
+                <span class="text-slate-100 pr-2">3D / Sur mesure • Cuticules • Calcium</span>
+                <span class="font-semibold text-amber-300 shrink-0">$25+ • $10 • +$5</span>
               </div>
             </div>
           </div>
 
-          <!-- Épilation (Waxing) -->
-          <div class="bg-slate-950/60 backdrop-blur-md p-5 rounded-2xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
-            <h3 class="text-lg font-serif font-semibold text-amber-300 mb-3 flex items-center">
-              <i data-lucide="scissors" class="w-4 h-4 mr-2 text-amber-400"></i> Épilation (Waxing)
+          <div class="bg-slate-950/60 backdrop-blur-md p-3.5 rounded-xl border border-amber-400/25 shadow-lg flex flex-col justify-center">
+            <h3 class="text-base font-serif font-semibold text-amber-300 mb-2 flex items-center">
+              <i data-lucide="scissors" class="w-4 h-4 mr-2 text-amber-400 shrink-0"></i> Épilation (Waxing)
             </h3>
-            <div class="grid grid-cols-2 gap-x-5 gap-y-2 text-[13px] leading-snug">
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Lèvre sup.</span> <span class="text-amber-200 font-semibold">$10</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Sourcils</span> <span class="text-amber-200 font-semibold">$12</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Menton</span> <span class="text-amber-200 font-semibold">$15</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Aisselles / Cou</span> <span class="text-amber-200 font-semibold">$15</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Demi-bras</span> <span class="text-amber-200 font-semibold">$25</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Bras complets</span> <span class="text-amber-200 font-semibold">$30</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Demi-torse</span> <span class="text-amber-200 font-semibold">$25</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Torse complet</span> <span class="text-amber-200 font-semibold">$40</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Dos</span> <span class="text-amber-200 font-semibold">$35</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Bikini</span> <span class="text-amber-200 font-semibold">$20–$30</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Demi-jambes</span> <span class="text-amber-200 font-semibold">$30–$35</span></div>
-              <div class="flex justify-between border-b border-slate-700/60 pb-1.5"><span class="text-slate-200">Jambes comp.</span> <span class="text-amber-200 font-semibold">$40–$45</span></div>
-              <div class="col-span-2 flex justify-between pt-0.5"><span class="text-slate-100 font-medium">Brésilien (Temps régulier / Extra)</span> <span class="text-amber-300 font-semibold">$40 / $45</span></div>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs leading-snug">
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Lèvre sup.</span> <span class="text-amber-200 font-semibold">$10</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Sourcils</span> <span class="text-amber-200 font-semibold">$12</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Menton</span> <span class="text-amber-200 font-semibold">$15</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Aisselles / Cou</span> <span class="text-amber-200 font-semibold">$15</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Demi-bras</span> <span class="text-amber-200 font-semibold">$25</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Bras complets</span> <span class="text-amber-200 font-semibold">$30</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Demi-torse</span> <span class="text-amber-200 font-semibold">$25</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Torse complet</span> <span class="text-amber-200 font-semibold">$40</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Dos</span> <span class="text-amber-200 font-semibold">$35</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Bikini</span> <span class="text-amber-200 font-semibold">$20–$30</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Demi-jambes</span> <span class="text-amber-200 font-semibold">$30–$35</span></div>
+              <div class="flex justify-between border-b border-slate-700/60 pb-1"><span>Jambes comp.</span> <span class="text-amber-200 font-semibold">$40–$45</span></div>
+              <div class="col-span-2 flex justify-between pt-0.5"><span class="text-slate-100 font-medium">Brésilien (Régulier / Extra)</span> <span class="text-amber-300 font-semibold">$40 / $45</span></div>
             </div>
           </div>
         </div>
@@ -385,35 +372,33 @@
     </main>
 
     <!-- FOOTER: QR CODE & CONTACT INFO -->
-    <div class="mt-2 pt-2 flex items-center justify-between bg-slate-950/65 backdrop-blur-md px-4 py-2.5 rounded-xl border border-amber-400/35 shadow-xl shrink-0">
-      <!-- QR Code & Instructions -->
-      <div class="flex items-center space-x-3.5">
-        <div class="p-1.5 bg-white rounded-lg shadow-lg shrink-0">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://book.squareup.com/appointments/3861otg2sucy9o/location/R73A64VPAR34X/services" alt="Square Booking QR Code" class="w-12 h-12">
+    <div class="mt-1 pt-1 flex items-center justify-between bg-slate-950/65 backdrop-blur-md px-3.5 py-2 rounded-xl border border-amber-400/35 shadow-xl shrink-0">
+      <div class="flex items-center space-x-3">
+        <div class="p-1 bg-white rounded-lg shadow-lg shrink-0">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://book.tuinailspa.ca" alt="Booking QR Code" class="w-11 h-11">
         </div>
         <div class="flex flex-col justify-center">
-          <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-medium mb-1 w-max tracking-wider">
+          <div class="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-medium mb-0.5 w-max tracking-wider">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>RÉSERVATION EN LIGNE 24/7</span>
+            <span>RÉSERVATION • BOOK.TUINAILSPA.CA</span>
           </div>
           <h4 class="text-xs font-medium text-amber-100 tracking-wide">
             <span class="text-amber-400 font-semibold">1.</span> Scannez le code
-            <span class="text-slate-400 mx-1.5">—</span>
+            <span class="text-slate-400 mx-1">—</span>
             <span class="text-amber-400 font-semibold">2.</span> Choisissez votre service
-            <span class="text-slate-400 mx-1.5">—</span>
+            <span class="text-slate-400 mx-1">—</span>
             <span class="text-amber-400 font-semibold">3.</span> C'est réservé !
           </h4>
         </div>
       </div>
 
-      <!-- Warranty & Taxes Info -->
-      <div class="text-right border-l border-slate-700/80 pl-5 flex flex-col justify-center shrink-0">
-        <div class="flex items-center justify-end space-x-1.5 text-amber-300 font-semibold text-xs tracking-wide uppercase whitespace-nowrap">
-          <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>
-          <span>La garantie de 7 jours s'applique.</span>
+      <div class="text-right border-l border-slate-700/80 pl-4 flex flex-col justify-center shrink-0">
+        <div class="flex items-center justify-end space-x-1.5 text-amber-300 font-semibold text-xs tracking-wide whitespace-nowrap">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Garantie 7 jours • TPS 5% + TVQ 9.975%</span>
         </div>
-        <div class="text-[11px] text-slate-300 italic mt-0.5 tracking-wide whitespace-nowrap">
-          ( Les prix sont hors taxes. )
+        <div class="text-[11px] text-slate-300 italic mt-0.5 whitespace-nowrap">
+          1570 Rue Saint-Timothée, Montréal, QC H2L 3N9 • (438) 777-7043
         </div>
       </div>
     </div>
@@ -422,15 +407,13 @@
 
   <!-- CỘT PHẢI: GALERIE NAIL ART (27%) -->
   <aside class="w-[27%] h-full bg-slate-950 border-l border-amber-400/25 flex flex-col relative z-10 overflow-hidden">
-    <!-- Top Video Header Overlay -->
-    <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-slate-950/80 backdrop-blur px-3.5 py-2 rounded-lg border border-amber-400/30">
+    <div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between bg-slate-950/80 backdrop-blur px-3 py-1.5 rounded-lg border border-amber-400/30">
       <div class="flex items-center space-x-2">
         <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-        <span class="text-xs font-medium uppercase tracking-wider text-slate-200">Galerie Nail Art</span>
+        <span class="text-[11px] font-medium uppercase tracking-wider text-slate-200">Galerie Nail Art</span>
       </div>
     </div>
 
-    <!-- Main Video / Slideshow Container -->
     <div class="relative flex-1 w-full h-full bg-slate-950 flex items-center justify-center overflow-hidden">
       <video id="nail-video" class="w-full h-full object-cover" autoplay loop muted playsinline>
         <source src="1012(4).mp4" type="video/mp4">
@@ -438,25 +421,23 @@
       </video>
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40 pointer-events-none"></div>
 
-      <!-- Chữ "Inspiration du jour" -->
-      <div class="absolute bottom-4 left-4 right-4 z-10 bg-slate-950/85 backdrop-blur p-3.5 rounded-xl border border-amber-400/30 text-center shadow-xl">
-        <p class="text-[10px] text-amber-400 font-semibold uppercase tracking-[0.16em] mb-1">Inspiration du jour</p>
-        <h3 class="text-xs font-normal tracking-wide text-amber-100 leading-relaxed">"Sublimez vos mains avec notre Gel Bio &amp; Nail Art Artisanal"</h3>
+      <div class="absolute bottom-3 left-3 right-3 z-10 bg-slate-950/85 backdrop-blur p-3 rounded-xl border border-amber-400/30 text-center shadow-xl">
+        <p class="text-[10px] text-amber-400 font-semibold uppercase tracking-[0.14em] mb-0.5">Inspiration du jour</p>
+        <h3 class="text-xs font-normal tracking-wide text-amber-100 leading-snug">"Sublimez vos mains avec notre Gel Bio &amp; Nail Art Artisanal"</h3>
       </div>
     </div>
 
-    <!-- Bottom Mini Photo Strip -->
-    <div class="h-20 bg-slate-950 border-t border-slate-800 p-2 grid grid-cols-3 gap-1.5 shrink-0">
-      <div class="relative rounded overflow-hidden border border-slate-800 group">
+    <div class="h-18 bg-slate-950 border-t border-slate-800 p-2 grid grid-cols-3 gap-1.5 shrink-0">
+      <div class="relative rounded overflow-hidden border border-slate-800">
         <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover" alt="Nail Art Showcase 1">
         <div class="absolute inset-0 bg-slate-950/30"></div>
       </div>
-      <div class="relative rounded overflow-hidden border border-amber-500/40 group">
+      <div class="relative rounded overflow-hidden border border-amber-500/40">
         <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover" alt="Nail Art Showcase 2">
         <div class="absolute inset-0 bg-slate-950/30"></div>
         <span class="absolute bottom-0.5 right-0.5 bg-amber-500 text-slate-950 font-semibold text-[7px] px-1 rounded">POPULAIRE</span>
       </div>
-      <div class="relative rounded overflow-hidden border border-slate-800 group">
+      <div class="relative rounded overflow-hidden border border-slate-800">
         <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover" alt="Nail Art Showcase 3">
         <div class="absolute inset-0 bg-slate-950/30"></div>
       </div>
@@ -466,7 +447,6 @@
   <script>
     lucide.createIcons();
 
-    /* 1. LỚP NỀN NOEL CHUYỂN MÀU MƯỢT MÀ */
     const noelGradients = [
       'radial-gradient(circle at 18% 20%, rgba(153, 27, 27, 0.72), transparent 55%), radial-gradient(circle at 82% 80%, rgba(6, 78, 59, 0.65), transparent 55%), linear-gradient(135deg, #1a0608 0%, #0b0f17 52%, #071914 100%)',
       'radial-gradient(circle at 80% 20%, rgba(180, 83, 9, 0.45), transparent 55%), radial-gradient(circle at 20% 80%, rgba(127, 29, 29, 0.68), transparent 55%), linear-gradient(135deg, #0d1612 0%, #110c14 50%, #1f080a 100%)',
@@ -481,21 +461,19 @@
     updateNoelBg();
     setInterval(updateNoelBg, 10000);
 
-    /* 2. HIỆU ỨNG BIỂU TƯỢNG GIÁNG SINH RƠI */
     const xmasSymbols = ['❄️', '✨', '❄️', '⭐', '🎄'];
     function createXmasItem() {
       const el = document.createElement('div');
       el.className = 'xmas-item';
       el.textContent = xmasSymbols[Math.floor(Math.random() * xmasSymbols.length)];
       el.style.left = Math.random() * 100 + 'vw';
-      el.style.fontSize = (12 + Math.random() * 14) + 'px';
+      el.style.fontSize = (12 + Math.random() * 12) + 'px';
       el.style.animationDuration = (9 + Math.random() * 8) + 's';
       document.body.appendChild(el);
       setTimeout(() => el.remove(), 18000);
     }
-    setInterval(createXmasItem, 1400);
+    setInterval(createXmasItem, 1600);
 
-    /* 3. TỰ ĐỘNG CHUYỂN TAB BẢNG GIÁ */
     let currentTab = 0;
     const totalTabs = 3;
     function switchTab(index) {
@@ -505,16 +483,15 @@
         const btn = document.querySelector(`.tab-btn[data-tab="${i}"]`);
         if (i === index) {
           panel.classList.remove('hidden');
-          btn.className = 'tab-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 bg-amber-500 text-slate-950 shadow';
+          btn.className = 'tab-btn px-3 py-1 rounded-full text-[11px] font-semibold transition-all duration-300 bg-amber-500 text-slate-950 shadow';
         } else {
           panel.classList.add('hidden');
-          btn.className = 'tab-btn px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300 text-slate-200 hover:text-white hover:bg-slate-800/70';
+          btn.className = 'tab-btn px-3 py-1 rounded-full text-[11px] font-medium transition-all duration-300 text-slate-200 hover:text-white hover:bg-slate-800/70';
         }
       }
     }
     setInterval(() => switchTab((currentTab + 1) % totalTabs), 12000);
 
-    /* 4. POP-UP TỰ ĐỘNG — ĐÓNG CỬA LỄ (25 DÉC & 1 JAN) + UPGRADE */
     const POPUP_SETTINGS = {
       batPopUp: true,
       batDauSauGiay: 6,
@@ -526,63 +503,62 @@
           badge: "✨ HORAIRE DES FÊTES ✨",
           title: "Avis de fermeture pour les Fêtes",
           htmlDesc: `
-            <p class="text-lg md:text-xl text-slate-100 leading-relaxed max-w-3xl mx-auto mb-6">
-              Veuillez noter que notre salon sera fermé aux dates suivantes :
+            <p class="text-sm md:text-base text-slate-100 leading-snug max-w-2xl mx-auto mb-3">
+              Notre salon sera fermé aux dates suivantes :
             </p>
-            <div class="grid grid-cols-2 gap-5 max-w-2xl mx-auto mb-6">
-              <div class="bg-slate-950/75 border border-amber-400/50 rounded-2xl p-5">
-                <div class="text-2xl md:text-3xl font-serif font-semibold text-amber-300 mb-1">25 décembre</div>
-                <div class="text-sm text-amber-100/85 uppercase tracking-widest">Noël • Fermé</div>
+            <div class="grid grid-cols-2 gap-3 max-w-xl mx-auto mb-3">
+              <div class="bg-slate-950/75 border border-amber-400/50 rounded-xl p-3">
+                <div class="text-xl md:text-2xl font-serif font-semibold text-amber-300">25 décembre</div>
+                <div class="text-xs text-amber-100/85 uppercase tracking-wider">Noël • Fermé</div>
               </div>
-              <div class="bg-slate-950/75 border border-amber-400/50 rounded-2xl p-5">
-                <div class="text-2xl md:text-3xl font-serif font-semibold text-amber-300 mb-1">1er janvier</div>
-                <div class="text-sm text-amber-100/85 uppercase tracking-widest">Jour de l’An • Fermé</div>
+              <div class="bg-slate-950/75 border border-amber-400/50 rounded-xl p-3">
+                <div class="text-xl md:text-2xl font-serif font-semibold text-amber-300">1er janvier</div>
+                <div class="text-xs text-amber-100/85 uppercase tracking-wider">Jour de l’An • Fermé</div>
               </div>
             </div>
-            <p class="text-base md:text-lg text-amber-100/95 leading-relaxed">
-              Ouvert aux heures habituelles tous les autres jours. <strong class="text-amber-300 font-semibold">Réservez à l’avance !</strong>
+            <p class="text-xs md:text-sm text-amber-100/95 leading-snug">
+              Mon–Wed, Sat–Sun: 8:00 AM–7:00 PM · Thu–Fri: 8:00 AM–8:00 PM. <strong class="text-amber-300 font-semibold">Réservez à l’avance !</strong>
             </p>
           `,
-          footer: "📱 Réservation en ligne 24/7 : book.tuinailspa.ca • 📍 1570 Saint-Timothée • 📞 438.777.7043"
+          footer: "📱 Réservation 24/7 : book.tuinailspa.ca • 📍 1570 Rue Saint-Timothée, Montréal, QC H2L 3N9 • 📞 (438) 777-7043"
         },
         {
           thoiGianHienGiay: 16,
           badge: "✨ SURCLASSEMENT DE SERVICE & CADEAU GRATUIT ✨",
           title: "Sublimez Votre Mani ou PÉDI",
           htmlDesc: `
-            <p class="text-base md:text-lg text-amber-100/95 mb-5 leading-relaxed">
-              Soulagez la peau sèche et gerçée et repartez avec une crème réparatrice aux herbes offerte.
+            <p class="text-xs md:text-sm text-amber-100/95 mb-2.5 leading-snug">
+              Soulagez la peau sèche et repartez avec une crème réparatrice aux herbes offerte.
             </p>
-            <div class="grid grid-cols-2 gap-5 text-left mb-4">
-              <div class="bg-slate-950/75 border border-amber-400/40 rounded-2xl p-5">
-                <div class="text-amber-300 font-serif font-semibold text-lg mb-1.5">🦶 Pour les Services de Pédicure</div>
-                <div class="text-xs font-medium text-amber-100 uppercase tracking-wider mb-2">Option : Extra Callus Remover (Talons)</div>
-                <p class="text-sm text-slate-200 leading-relaxed mb-3">
-                  Lissage profond des callosités pour talons et chevilles rugueux ou gercés + massage léger.
+            <div class="grid grid-cols-2 gap-3 text-left mb-2.5">
+              <div class="bg-slate-950/75 border border-amber-400/40 rounded-xl p-3">
+                <div class="text-amber-300 font-serif font-semibold text-sm mb-0.5">🦶 Services de Pédicure</div>
+                <div class="text-[11px] font-medium text-amber-100 mb-1">Option : Extra Callus Remover (+$20 · +15 min)</div>
+                <p class="text-xs text-slate-200 leading-snug mb-1.5">
+                  Lissage des callosités pour talons/chevilles rugueux + massage léger.
                 </p>
-                <div class="text-xs text-emerald-300 font-medium bg-emerald-950/60 border border-emerald-400/30 rounded-xl px-3 py-2 leading-relaxed">
-                  🎁 GRATUIT : Crème aux Herbes Peaux Gercées 20 g (Astragale, Huile d'Olive ou Aloe Vera)
+                <div class="text-[11px] text-emerald-300 font-medium bg-emerald-950/60 border border-emerald-400/30 rounded-lg px-2.5 py-1 leading-snug">
+                  🎁 GRATUIT : Crème aux Herbes Peaux Gercées 20 g
                 </div>
               </div>
-              <div class="bg-slate-950/75 border border-amber-400/40 rounded-2xl p-5">
-                <div class="text-amber-300 font-serif font-semibold text-lg mb-1.5">💅 Pour les Services de Manucure</div>
-                <div class="text-xs font-medium text-amber-100 uppercase tracking-wider mb-2">Option : Exfoliating &amp; Dry-Skin Care</div>
-                <p class="text-sm text-slate-200 leading-relaxed mb-3">
+              <div class="bg-slate-950/75 border border-amber-400/40 rounded-xl p-3">
+                <div class="text-amber-300 font-serif font-semibold text-sm mb-0.5">💅 Services de Manucure</div>
+                <div class="text-[11px] font-medium text-amber-100 mb-1">Option : Exfoliating &amp; Dry-Skin Care ($20 · 15 min)</div>
+                <p class="text-xs text-slate-200 leading-snug mb-1.5">
                   Exfoliation douce et massage relaxant pour mains et bouts des doigts secs.
                 </p>
-                <div class="text-xs text-emerald-300 font-medium bg-emerald-950/60 border border-emerald-400/30 rounded-xl px-3 py-2 leading-relaxed">
-                  🎁 GRATUIT : Crème aux Herbes Peaux Gercées 20 g (Astragale, Huile d'Olive ou Aloe Vera)
+                <div class="text-[11px] text-emerald-300 font-medium bg-emerald-950/60 border border-emerald-400/30 rounded-lg px-2.5 py-1 leading-snug">
+                  🎁 GRATUIT : Crème aux Herbes Peaux Gercées 20 g
                 </div>
               </div>
             </div>
-            <div class="bg-amber-500/15 border border-amber-400/45 rounded-2xl p-4 text-left">
-              <div class="text-amber-300 font-serif font-semibold text-base mb-1">🛍️ Disponible en Salon pour Soins à Domicile</div>
-              <p class="text-sm text-slate-100 leading-relaxed">
-                <strong class="text-amber-200 font-semibold">Japanese 10% Urea Cream (100 g)</strong> — Hydratation et réparation intensives pour talons, chevilles et bouts des doigts très secs (avec Acide Hyaluronique et Squalane). Demandez à la réception pour l'acheter !
+            <div class="bg-amber-500/15 border border-amber-400/45 rounded-xl p-2.5 text-left">
+              <p class="text-xs text-slate-100 leading-snug">
+                <strong class="text-amber-200 font-semibold">🛍️ Soins à Domicile :</strong> Japanese 10% Urea Cream (100 g) — Hydratation intensive (Acide Hyaluronique &amp; Squalane). Demandez à la réception !
               </p>
             </div>
           `,
-          footer: "📱 Réserver et Sélectionner l'Option sur book.tuinailspa.ca • 📍 1570 Saint-Timothée • 📞 438.777.7043"
+          footer: "📱 Réserver sur book.tuinailspa.ca • 📍 1570 Rue Saint-Timothée, Montréal, QC H2L 3N9 • 📞 (438) 777-7043"
         }
       ]
     };
